@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- ЗАПУСК САЙТА: удалить следующую строку (см. README, раздел «Запуск») -->
+<meta name="robots" content="noindex, nofollow">
+<title>Максим Волчкевич: поэт, композитор, песни под гитару</title>
+<meta name="description" content="Максим Волчкевич, поэт и композитор. Песни под гитару: баллады, танго, вальсы и философские песни. Концерты, стихи, фото.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Максим Волчкевич">
+<meta property="og:description" content="Поэт и композитор. Песни под гитару.">
+<meta property="og:image" content="img/poster.jpg">
+<meta name="theme-color" content="#120d12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500&family=Bad+Script&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Максим Волчкевич","jobTitle":"Поэт, композитор"}</script>
+</head>
+<body>
+<header id="top">
+  <div class="wrap">
+    <nav aria-label="Разделы">
+      <a href="#afisha" id="navnext">Афиша</a><a href="#songs">Песни</a><a href="#concert">Концерт</a><a href="#poems" id="navpoems">Стихи</a><a href="#photos">Фото</a><a href="#about">Об авторе</a>
+    </nav>
+    <div class="hero">
+      <div class="title">
+        <p class="hand">поэт · композитор · голос и гитара</p>
+        <h1><span>Максим</span><span>Волчкевич</span></h1>
+        <p class="lead">Баллады, танго, вальсы и странные философские песни. Проведите по струнам, они отзовутся.</p>
+        <button class="sound" id="sound" aria-pressed="false"><i aria-hidden="true">♪</i><span>Включить звук струн</span></button>
+      </div>
+      <div class="portrait"><img src="img/hero.jpg" alt="Максим Волчкевич играет на гитаре у микрофона"></div>
+    </div>
+  </div>
+  <div class="stage"><canvas id="strings" aria-label="Шесть гитарных струн. Проведите по ним мышью или коснитесь пальцем." role="img"></canvas>
+    </div>
+  <div class="wrap moods">
+    <div class="picks" id="picks" role="group" aria-label="Настроение: выбор меняет свет страницы"></div>
+    <div class="under">
+      <p id="moodtext" aria-live="polite"></p>
+      <p class="live" id="live" aria-live="polite" hidden><span id="livetext"></span><button type="button" id="livebtn">Пауза</button></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="afisha" hidden>
+    <p class="hand">ближайший концерт</p>
+    <div class="ticket">
+      <p class="date"><b id="nday"></b><span id="nmonth"></span></p>
+      <div class="where">
+        <h2 id="nplace"></h2>
+        <p id="naddress"></p>
+        <p id="ntime"></p>
+      </div>
+      <div class="go">
+        <p id="nleft"></p>
+        <span id="nlink"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="songs">
+    <p class="hand">лучше один раз услышать</p>
+    <h2>Песни Максима</h2>
+    <div class="player" id="player">
+      <div class="disc"><div class="ring"></div>
+        <button class="play" id="play" type="button" aria-label="Слушать"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="deck">
+        <h3 id="song"></h3>
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="seek"><canvas id="wave" aria-hidden="true"></canvas><input id="range" type="range" min="0" max="1000" value="0" aria-label="Перемотка песни"></div>
+        <div class="times"><span id="cur">0:00</span>
+          <span class="skip"><button type="button" id="prev">‹ назад</button><button type="button" id="next">дальше ›</button></span>
+          <span id="dur">–:––</span></div>
+      </div>
+      <ol class="tracks" id="tracks"></ol>
+    </div>
+  </section>
+
+  <section id="concert">
+    <p class="hand">концерт целиком</p>
+    <h2>Программа вечера</h2>
+    <div class="listen">
+      <div>
+        <a class="poster" id="poster" href="https://www.youtube.com/watch?v=lgQT1A2SKBU" target="_blank" rel="noopener" aria-label="Смотреть концерт на YouTube"><img src="img/poster.jpg" loading="lazy" decoding="async" alt="Афиша концерта «Танго с велосипедным звонком», 29.09.2026"><i aria-hidden="true">▶</i></a>
+        <p class="now" id="now" aria-live="polite">Концерт «Танго с велосипедным звонком»</p>
+        <p class="meta">29 сентября 2026 года, книжный клуб-магазин «Гиперион». Выберите песню из программы.</p>
+      </div>
+      <ul class="program" id="program"></ul>
+    </div>
+  </section>
+
+  <section id="poems">
+    <p class="hand">слова, которые можно читать и без музыки</p>
+    <h2>Стихи</h2>
+    <div class="poems">
+      <div class="list" id="plist"></div>
+      <article class="sheet" aria-live="polite"><h3 id="ptitle"></h3><p id="ptext"></p></article>
+    </div>
+  </section>
+
+  <section id="photos">
+    <p class="hand">мгновения со сцены</p>
+    <h2>С концертов</h2>
+    <div class="gallery" id="gallery"></div>
+    <p class="meta">Нажмите на фото, чтобы открыть его на весь экран.</p>
+  </section>
+
+  <section id="about" class="about">
+    <p class="hand">несколько слов</p>
+    <h2>Об авторе</h2>
+    <p id="bio"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="frets" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="fname">Максим Волчкевич</p>
+        <p>поэт · композитор · голос и гитара</p>
+        <p class="hand">До встречи на концерте</p>
+      </div>
+      <nav class="fnav" aria-label="Разделы внизу страницы">
+        <h3>Разделы</h3>
+        <a href="#afisha" id="footnext">Афиша</a><a href="#songs">Песни</a><a href="#concert">Концерт</a><a href="#poems" id="footpoems">Стихи</a><a href="#photos">Фото</a><a href="#about">Об авторе</a>
+      </nav>
+      <div>
+        <h3>Контакты</h3>
+        <p id="contact"></p>
+        <ul class="social" id="social"></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© <span id="year">2026</span> Максим Волчкевич. Использование песен, стихов и фотографий только с согласия авторов.</p>
+      <a class="up" href="#top">Наверх <i aria-hidden="true">↑</i></a>
+    </div>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
+  <div class="vtop"><span id="vcount"></span><button type="button" id="vclose" aria-label="Закрыть">✕</button></div>
+  <div class="vstage" id="vstage"><img id="vimg" alt="" draggable="false"></div>
+  <div class="vbar"><button type="button" id="vprev" aria-label="Предыдущее фото">‹</button><p id="vcap" aria-live="polite"></p><button type="button" id="vnext" aria-label="Следующее фото">›</button></div>
+</div>
+
+<script src="content.js?v=4"></script>
+<script src="main.js?v=4"></script>
+</body>
+</html>
